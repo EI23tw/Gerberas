@@ -1,0 +1,181 @@
+/* style.css */
+body {
+    background-image: url('melody.png'); 
+    
+    /* Estas reglas son la "magia" para que el fondo se vea perfecto: */
+    background-size: cover; /* Hace que la imagen cubra toda la pantalla sin deformarse */
+    background-position: center; /* Centra la imagen */
+    background-repeat: no-repeat; /* Evita que la imagen se repita como un mosaico */
+    background-attachment: fixed; /* Hace que el fondo se quede quieto si haces scroll hacia abajo */
+    
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    color: #ffffff;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive; 
+    font-size: 4em; 
+    color: #d32f2f; 
+    
+    /* --- EL EFECTO DE BARRA --- */
+    background-color: rgba(255, 255, 255, 0.85); /* Fondo blanco semitransparente */
+    padding: 15px 40px; /* Espacio interno (arriba/abajo y a los lados) */
+    border-radius: 20px; /* Bordes suavemente redondeados */
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2); /* Sombra elegante debajo de la barra */
+    
+    /* --- AJUSTES DE POSICIÓN --- */
+    display: inline-block; /* Hace que la barra abrace el texto y no ocupe todo el ancho vacío */
+    margin-top: 10px;
+    margin-bottom: 15px;
+    
+    /* Mantenemos un poco de sombra en la letra por si acaso */
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+p {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #524030;
+    /* Sombra blanca para que también se lea bien */
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8); 
+    /* --- EL EFECTO DE BARRA --- */
+    background-color: white; /* Fondo blanco semitransparente */
+    padding: 15px 40px; /* Espacio interno (arriba/abajo y a los lados) */
+    border-radius: 20px; /* Bordes suavemente redondeados */
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2); /* Sombra elegante debajo de la barra */
+    /* --- AJUSTES DE POSICIÓN --- */
+    display: inline-block; /* Hace que la barra abrace el texto y no ocupe todo el ancho vacío */
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+/* --- Diseño del campo --- */
+.campo-gerberas {
+    display: flex;
+    justify-content: center; /* Centra las flores horizontalmente */
+    align-items: center; /* Centra las flores verticalmente */
+    flex-wrap: wrap; /* Permite que bajen a la siguiente línea si no caben */
+    gap: 30px; /* Espacio entre cada foto */
+    
+    /* El truco para PC: */
+    max-width: 850px; /* Evita que se estiren por toda la pantalla del monitor */
+    margin: 40px auto; /* El 'auto' a los lados empuja el bloque entero al centro exacto */
+}
+
+/* --- Animación y contenedor de la flor --- */
+.flor {
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* --- Controlando el tamaño exacto de tu imagen (flor.png) --- */
+.flor img {
+    width: 140px; 
+    height: 140px;
+    object-fit: cover; /* Hace que todas las fotos se recorten bonito a tamaño cuadrado */
+    border-radius: 25px; /* ¡AQUÍ ESTÁN LAS CURVAS! Mientras mayor el número, más redondo */
+    box-shadow: 0px 5px 10px rgba(0,0,0,0.15); /* Una sombrita suave para que resalten del fondo */
+    transition: transform 0.3s ease;
+    background-color: white; /* Por si alguna imagen es transparente */
+}
+
+/* Efecto al pasar el ratón */
+.flor:hover {
+    transform: scale(1.15) rotate(10deg);
+    filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.2));
+}
+
+/* Estilo de la carta emergente */
+/* --- Contenedor oscuro que va detrás de la carta --- */
+#cajaMensaje, #cajaCarta {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro semitransparente */
+    display: flex;
+    justify-content: center; /* Centra la carta horizontalmente */
+    align-items: center; /* Centra la carta verticalmente */
+    z-index: 1000; /* Asegura que siempre esté por encima de todo */
+}
+
+.oculto {
+    display: none !important;
+}
+
+.contenido-mensaje {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    max-width: 400px;
+    text-align: center;
+}
+
+#textoMensaje {
+    font-family: 'Dancing Script', cursive; /* Usamos la misma letra romántica */
+    font-size: 2.8em; /* Tamaño grande como un encabezado */
+    color: #d32f9c;
+    line-height: 1.2; /* Espaciado entre líneas para que se lea bonito */
+    margin-bottom: 25px;
+}
+
+button {
+    background-color: #ff4081;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #c2185b;
+}
+
+/* --- Estilos para la Flor con la Carta Larga --- */
+.carta-larga {
+    max-width: 600px; /* Una caja un poco más ancha para que quepa bien el texto */
+    max-height: 80vh; /* Máximo el 80% del alto de la pantalla */
+    overflow-y: auto; /* ¡Magia! Si la carta es muy larga, aparecerá una barra para bajar */
+}
+
+.texto-carta {
+    font-family: 'Arial', sans-serif; /* Regresamos a una letra normal para que no canse la vista */
+    font-size: 1.1em; /* Un tamaño de lectura cómodo */
+    text-align: left; /* Alineamos a la izquierda, como una carta real */
+    color: #333;
+    line-height: 1.6; /* Espacio entre las líneas para que respire el texto */
+    margin-bottom: 25px;
+}
+
+/* Si quieres que la firma tenga la letra romántica, puedes usar esto: */
+.texto-carta p:last-child {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8em;
+    color: #d32f2f;
+    text-align: right; /* La firma a la derecha */
+}
+
+/* --- RESPONSIVIDAD PARA CELULARES --- */
+/* Cuando la pantalla mida 600px o menos (tamaño de un celular estándar) */
+@media (max-width: 600px) {
+    .campo-gerberas {
+        gap: 20px; /* Juntamos un poco más las flores */
+        padding: 0 10px;
+    }
+
+    .flor img {
+        width: 95px; /* Hacemos las gerberas más pequeñas para que entren 3 o 4 por fila */
+        height: 95px;
+    }
+    
+    h1 {
+        font-size: 2em; /* Achicamos un poco el título principal */
+    }
+}

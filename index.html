@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Lili 🏵️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>¡Feliz 4to mes, Lili! ❤️</h1>
+    <p>Selecciona una gerbera para leer un mensaje especial...</p>
+
+    <!-- Nuestro campo de gerberas -->
+    <div class="campo-gerberas">
+        <!-- Puedes usar emojis o cambiar la etiqueta por una imagen <img src="gerbera.png"> -->
+        <div class="flor" onclick="mostrarMensaje('¡Eres la persona que más me hace reír!')"><img src="flores.jpg"></div>
+        <div class="flor" onclick="mostrarMensaje('Cada día a tu lado es una aventura increíble.')"><img src="flores.jpg"></div>
+        <div class="flor" onclick="mostrarMensaje('Gracias por iluminar mis días con tu sonrisa.')"><img src="flores.jpg"></div>
+        <div class="flor" onclick="mostrarMensaje('¡Te amo muchísimo! Por muchos aniversarios más.')"><img src="flores.jpg"></div>
+        <div class="flor" onclick="mostrarMensaje('Eres mi lugar favorito en el mundo.')"><img src="flores.jpg"></div>
+        <div class="flor" onclick="mostrarMensaje('Eres mi presente favorito y mi futuro soñado.')"><img src="flores.jpg"></div>
+        <!-- Esta será tu flor especial para la carta -->
+        <div class="flor" onclick="mostrarCarta()">
+        <img src="pandaro.jpg" alt="Gerbera Carta">
+        </div>
+    </div>
+
+    <!-- Caja de mensaje oculta -->
+    <div id="cajaMensaje" class="oculto">
+        <div class="contenido-mensaje">
+            <p id="textoMensaje"></p>
+            <button onclick="cerrarMensaje()">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Caja especial para la carta larga -->
+<div id="cajaCarta" class="oculto">
+    <div class="contenido-mensaje carta-larga">
+        <!-- Aquí puedes escribir toda tu carta cómodamente -->
+        <div class="texto-carta">
+            <p>Mi querida Lilianita...</p>
+            
+            <p>Quizás no sea el chico más guapo ni el más millonario, pero lo único que me importa es verte feliz y que estés bien. Gracias por cuidarme y por todo lo que haces por mí. Aunque tengamos conflictos a veces, siempre los resolvemos juntos porque mi amor por ti nunca deja de crecer. Quiero ser un mejor novio para ti cada día.</p>
+
+            <p>¡Feliz cuarto mes, amorcito! Te adoro y estoy sumamente orgulloso de lo mucho que te esfuerzas siempre. Te amo. Tal vez este detalle sea pequeño, pero está lleno de todo mi amor; espero que te guste muchísimo.</p>
+            
+            <div style="text-align: center; margin: 20px 0;">
+        <img src="dibujo.png" alt="Abrazo" style="width: 150px; border-radius: 15px;">
+    </div>
+
+            <p>Te amo muchísimo,<br>Luigui ❤️</p>
+
+        </div>
+        
+        <button onclick="cerrarCarta()">Cerrar Carta</button>
+    </div>
+</div>
+
+<!-- Reproductor de audio oculto -->
+<audio id="musicaFondo" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
